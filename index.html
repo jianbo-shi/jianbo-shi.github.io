@@ -167,7 +167,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -178,16 +178,87 @@
       background: var(--card);
     }
 
-    .info-card h3 {
+    .info-card {
+      appearance: none;
+      width: 100%;
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .info-card:hover,
+    .info-card[aria-expanded="true"] {
+      border-color: var(--accent);
+      background: var(--soft);
+    }
+
+    .info-card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .info-card-title {
+      display: block;
       margin: 0 0 8px;
       font-size: 1.02rem;
+      font-weight: 700;
       line-height: 1.35;
     }
 
-    .info-card p {
+    .info-card-description {
       margin: 0;
       color: var(--muted);
       font-size: 0.96rem;
+    }
+
+    .info-card-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 16px;
+      margin-top: auto;
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .info-card-toggle::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+    }
+
+    .info-card[aria-expanded="true"] .info-card-toggle::after {
+      transform: translateY(2px) rotate(225deg);
+    }
+
+    .research-papers {
+      margin-top: 18px;
+      padding: 0 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+    }
+
+    .research-papers[hidden] {
+      display: none;
+    }
+
+    .research-papers .publication:last-child {
+      border-bottom: 0;
+    }
+
+    @media (min-width: 761px) and (max-width: 960px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .publication {
@@ -257,8 +328,7 @@
       margin-top: 12px;
     }
 
-    .pub-links a,
-    .show-all-btn {
+    .pub-links a {
       border: 1px solid var(--accent);
       border-radius: 999px;
       color: var(--accent);
@@ -270,15 +340,10 @@
       cursor: pointer;
     }
 
-    .pub-links a:hover,
-    .show-all-btn:hover {
+    .pub-links a:hover {
       background: var(--accent);
       color: var(--bg);
       text-decoration: none;
-    }
-
-    .hidden {
-      display: none;
     }
 
     .simple-list {
@@ -523,283 +588,277 @@
           my Ph.D. in Computer Science from UC Berkeley in 1998. Before joining Penn, I was a research
           faculty member at the Robotics Institute at Carnegie Mellon University.
         </p>
+        <!--
         <ul class="focus-list">
           <li><strong>Dynamic intelligence:</strong> visual memory, learning, and systems that reason from visual experience.</li>
           <li><strong>Perception:</strong> normalized cuts, spectral grouping, segmentation, object recognition, and visual organization.</li>
           <li><strong>People:</strong> human activity, body analysis, social interactions, and first-person visual understanding.</li>
         </ul>
+        -->
       </section>
 
-      <section>
+      <section aria-labelledby="research-title">
         <div class="section-header">
-          <h2>Research Areas</h2>
+          <h2 id="research-title">Research Areas</h2>
         </div>
         <div class="grid">
-          <article class="info-card">
-            <h3>Embodied First-Person Vision</h3>
-            <p>Models that interpret intention, social interaction, and sensorimotor behavior from egocentric video.</p>
-          </article>
-          <article class="info-card">
-            <h3>Image Segmentation and Grouping</h3>
-            <p>Graph-based visual grouping, normalized cuts, contour organization, and spectral methods.</p>
-          </article>
-          <article class="info-card">
-            <h3>Human Recognition and Activity</h3>
-            <p>Algorithms for understanding human motion, activity, identity, gesture, and behavior in video.</p>
-          </article>
+          <button class="info-card" type="button" id="segmentation-button" aria-expanded="false" aria-controls="segmentation-papers">
+            <span class="info-card-title">Image Segmentation and Grouping</span>
+            <span class="info-card-description">Graph-based visual grouping, normalized cuts, contour organization, and spectral methods.</span>
+            <span class="info-card-toggle">View papers</span>
+          </button>
+          <button class="info-card" type="button" id="embodied-button" aria-expanded="false" aria-controls="embodied-papers">
+            <span class="info-card-title">Embodied First-Person Vision</span>
+            <span class="info-card-description">Models that interpret intention, social interaction, and sensorimotor behavior from egocentric video.</span>
+            <span class="info-card-toggle">View papers</span>
+          </button>
+          <button class="info-card" type="button" id="brain-button" aria-expanded="false" aria-controls="brain-papers">
+            <span class="info-card-title">Brain-guided AI</span>
+            <span class="info-card-description">linking AI representations to human brain activity.</span>
+            <span class="info-card-toggle">View papers</span>
+          </button>
+          <button class="info-card" type="button" id="tacit-button" aria-expanded="false" aria-controls="tacit-papers">
+            <span class="info-card-title">Acquiring Tacit Knowledge</span>
+            <span class="info-card-description">Algorithms for understanding how humans make creative connections and intentions through video.</span>
+            <span class="info-card-toggle">View papers</span>
+          </button>
         </div>
-      </section>
-
-      <section>
-        <div class="section-header">
-          <h2>Open-source Packages</h2>
-        </div>
-        <article class="publication">
-          <div class="pub-image">
-            <video autoplay loop muted playsinline aria-label="ncut-pytorch demo video">
-              <source src="assets/videos/ncut_video_sam_264_small.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="pub-content">
-            <h3>ncut-pytorch</h3>
-            <p>Nyström Normalized Cuts PyTorch</p>
-            <p class="pub-description">Normalized Cut with Nyström approximation, run on million-scale graph in milliseconds. O(n) time complexity, O(1) space complexity.</p>
-            <div class="pub-links">
-              <a href="https://ncut-pytorch.readthedocs.io/" target="_blank" rel="noopener">Website</a>
-              <a href="https://huggingface.co/spaces/huzey/ncut-pytorch" target="_blank" rel="noopener">Huggingface</a>
-              <a href="https://github.com/huzeyann/ncut_pytorch" target="_blank" rel="noopener">GitHub</a>
-              <a href="http://penno365-my.sharepoint.com/:p:/g/personal/huze_upenn_edu/ESmESKMkHONGm-UMYz1X2A4BmjlT4Qmlv63QaJq8Z1ButQ?e=gvr5e1" target="_blank" rel="noopener">Slides</a>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section>
-        <div class="section-header">
-          <h2 id="pubs-title">Selected Projects and Publications</h2>
-          <button id="show-all-btn" class="show-all-btn" type="button" onclick="togglePublications()">Show All</button>
-        </div>
-
-        <article class="publication">
-          <div class="pub-image">
-            <img class="contain-thumb" src="assets/img/vibe_spaces_page4_thumb.jpg" alt="Vibe Spaces preview">
-          </div>
-          <div class="pub-content">
-            <h3>Vibe Spaces for Creatively Connecting and Expressing Visual Concepts</h3>
-            <p class="authors">Huzheng Yang, Katherine Xu, Andrew Lu, Michael D. Grossberg, Yutong Bai, <strong>Jianbo Shi</strong></p>
-            <p class="venue">CVPR 2026</p>
-            <div class="pub-links">
-              <a href="https://arxiv.org/pdf/2512.14884" target="_blank" rel="noopener">Paper</a>
-              <a href="https://huzeyann.github.io/VibeSpace-webpage/" target="_blank" rel="noopener">Website</a>
-              <a href="https://github.com/huzeyann/VibeSpace" target="_blank" rel="noopener">GitHub</a>
-              <a href="https://huggingface.co/spaces/huzey/VibeSpace" target="_blank" rel="noopener">Demo</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="publication">
-          <div class="pub-image">
-            <img src="assets/img/artifacts.jpg" alt="Artifacts and attention sinks preview">
-          </div>
-          <div class="pub-content">
-            <h3>Artifacts and attention sinks: Structured approximations for efficient vision transformers</h3>
-            <p class="authors">Andrew Lu, Wentinn Liao, Liuhui Wang, Huzheng Yang, <strong>Jianbo Shi</strong></p>
-            <p class="venue">arXiv</p>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2507.16018" target="_blank" rel="noopener">Paper</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="publication">
-          <div class="pub-image">
-            <img src="assets/img/secret_seeds.png" alt="Secret Seeds preview">
-          </div>
-          <div class="pub-content">
-            <h3>Good Seed Makes a Good Crop: Discovering Secret Seeds in Text-to-Image Diffusion Models</h3>
-            <p class="authors">Katherine Xu, Lingzhi Zhang, <strong>Jianbo Shi</strong></p>
-            <p class="venue">WACV 2025</p>
-            <div class="pub-links">
-              <a href="https://arxiv.org/pdf/2405.14828" target="_blank" rel="noopener">Paper</a>
-              <a href="https://github.com/k8xu/SecretSeeds" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="publication">
-          <div class="pub-image">
-            <img src="assets/img/alignedcut.jpg" alt="AlignedCut preview">
-          </div>
-          <div class="pub-content">
-            <h3>AlignedCut: Visual Concepts Discovery on Brain-Guided Universal Feature Space</h3>
-            <p class="authors">Huzheng Yang, James Gee*, <strong>Jianbo Shi*</strong></p>
-            <p class="venue">arXiv</p>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2406.18344" target="_blank" rel="noopener">Paper</a>
-              <a href="https://huzeyann.github.io/AlignedCut/" target="_blank" rel="noopener">Website</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="publication">
-          <div class="pub-image">
-            <img src="assets/img/brain_background.gif" alt="Brain Decodes Deep Nets preview">
-          </div>
-          <div class="pub-content">
-            <h3>Brain Decodes Deep Nets</h3>
-            <p class="authors">Huzheng Yang, James Gee*, <strong>Jianbo Shi*</strong></p>
-            <p class="venue">CVPR 2024 <span class="highlight">Highlight, 2.8% acceptance rate</span></p>
-            <div class="pub-links">
-              <a href="http://cvpr.thecvf.com/virtual/2024/poster/29908" target="_blank" rel="noopener">Paper</a>
-              <a href="https://huzeyann.github.io/BrainDecodesDeepNets/" target="_blank" rel="noopener">Website</a>
-              <a href="https://github.com/huzeyann/BrainDecodesDeepNets" target="_blank" rel="noopener">GitHub</a>
-              <a href="https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202024/29908.png?t=1716212665.380445" target="_blank" rel="noopener">Poster</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="publication">
-          <div class="pub-image">
-            <img src="assets/img/ego_exo4d_newfig1.jpg" alt="Ego-Exo4D preview">
-          </div>
-          <div class="pub-content">
-            <h3>Ego-Exo4D: Understanding Skilled Human Activity from First- and Third-Person Perspectives</h3>
-            <p class="authors">Kristen Grauman, Andrew Westbury, Lorenzo Torresani, Kris Kitani, Jitendra Malik, ... , <strong>Jianbo Shi</strong>, et al.</p>
-            <p class="venue">CVPR 2024</p>
-            <p class="pub-description">A large-scale multimodal multiview video dataset and benchmark for skilled human activity from egocentric and exocentric perspectives.</p>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2311.18259" target="_blank" rel="noopener">Paper</a>
-              <a href="http://ego-exo4d-data.org/" target="_blank" rel="noopener">Website</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="publication">
-          <div class="pub-image">
-            <img src="assets/img/amodal.gif" alt="Amodal Completion preview">
-          </div>
-          <div class="pub-content">
-            <h3>Amodal Completion via Progressive Mixed Context Diffusion</h3>
-            <p class="authors">Katherine Xu, Lingzhi Zhang, <strong>Jianbo Shi</strong></p>
-            <p class="venue">CVPR 2024 <span class="highlight">Highlight Paper, 2.8% of submissions</span></p>
-            <div class="pub-links">
-              <a href="https://arxiv.org/pdf/2312.15540.pdf" target="_blank" rel="noopener">Paper</a>
-              <a href="https://github.com/k8xu/amodal" target="_blank" rel="noopener">GitHub</a>
-              <a href="https://k8xu.github.io/amodal" target="_blank" rel="noopener">Website</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="publication">
-          <div class="pub-image">
-            <img src="assets/img/small_brain.gif" alt="Memory Encoding Model preview">
-          </div>
-          <div class="pub-content">
-            <h3>Memory Encoding Model</h3>
-            <p class="authors">Huzheng Yang, James Gee*, <strong>Jianbo Shi*</strong></p>
-            <p class="venue">arXiv <span class="highlight">Algonauts 2023, competition winner</span></p>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2308.01175" target="_blank" rel="noopener">Paper</a>
-              <a href="https://huzeyann.github.io/mem.html" target="_blank" rel="noopener">Website</a>
-              <a href="https://github.com/huzeyann/MemoryEncodingModel" target="_blank" rel="noopener">GitHub</a>
-              <a href="http://algonautsproject.com/2023/challenge.html" target="_blank" rel="noopener">Leaderboard</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="publication">
-          <div class="pub-image">
-            <img src="NSF_SocialMemory/cvpr18-cover.png" alt="First person vision project preview">
-          </div>
-          <div class="pub-content">
-            <h3>Object Detection in Video with Spatiotemporal Sampling Networks</h3>
-            <p class="authors">Gedas Bertasius, Lorenzo Torresani, <strong>Jianbo Shi</strong></p>
-            <p class="venue">European Conference on Computer Vision, 2018</p>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/1803.05549" target="_blank" rel="noopener">Paper</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="publication">
-          <div class="pub-image">
-            <img src="NSF_SocialMemory/basketball-prediction-comparison.png" alt="Egocentric basketball prediction preview">
-          </div>
-          <div class="pub-content">
-            <h3>Egocentric Basketball Motion Planning from a Single Image</h3>
-            <p class="authors">Gedas Bertasius, Aaron Chan, <strong>Jianbo Shi</strong></p>
-            <p class="venue">Computer Vision and Pattern Recognition, 2018</p>
-            <div class="pub-links">
-              <a href="https://arxiv.org/pdf/1803.01413.pdf" target="_blank" rel="noopener">Paper</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="publication">
-          <div class="pub-image">
-            <img src="NSF_SocialMemory/firstPerson_Intention.png" alt="First person intention project preview">
-          </div>
-          <div class="pub-content">
-            <h3>Unsupervised Learning of Important Objects from First-Person Videos</h3>
-            <p class="authors">Gedas Bertasius, Hyun Soo Park, Stella X. Yu, <strong>Jianbo Shi</strong></p>
-            <p class="venue">International Conference on Computer Vision, 2017</p>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/1611.05335" target="_blank" rel="noopener">Paper</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="publication">
-          <div class="pub-image">Normalized Cuts</div>
-          <div class="pub-content">
-            <h3>Normalized Cuts and Image Segmentation</h3>
-            <p class="authors"><strong>Jianbo Shi</strong>, Jitendra Malik</p>
-            <p class="venue">IEEE Transactions on Pattern Analysis and Machine Intelligence, 2000</p>
-            <p class="pub-description">A graph partitioning framework for image segmentation and perceptual grouping.</p>
-            <div class="pub-links">
-              <a href="https://people.eecs.berkeley.edu/~malik/papers/SM-ncut.pdf" target="_blank" rel="noopener">Paper</a>
-              <a href="http://www.cis.upenn.edu/~jshi/software/" target="_blank" rel="noopener">Code</a>
-            </div>
-          </div>
-        </article>
-
-        <div id="additional-publications" class="hidden">
+        <div class="research-papers" id="segmentation-papers" role="region" aria-labelledby="segmentation-button" hidden>
           <article class="publication">
-            <div class="pub-image">EgoNet</div>
+            <div class="pub-image">
+              <video autoplay loop muted playsinline aria-label="ncut-pytorch demo video">
+                <source src="assets/videos/ncut_video_sam_264_small.mp4" type="video/mp4">
+              </video>
+            </div>
             <div class="pub-content">
-              <h3>First Person Action-Object Detection with EgoNet</h3>
+              <h3>ncut-pytorch</h3>
+              <p>Nyström Normalized Cuts PyTorch</p>
+              <p class="pub-description">Normalized Cut with Nyström approximation, run on million-scale graph in milliseconds. O(n) time complexity, O(1) space complexity.</p>
+              <div class="pub-links">
+                <a href="https://ncut-pytorch.readthedocs.io/" target="_blank" rel="noopener">Website</a>
+                <a href="https://huggingface.co/spaces/huzey/ncut-pytorch" target="_blank" rel="noopener">Huggingface</a>
+                <a href="https://github.com/huzeyann/ncut_pytorch" target="_blank" rel="noopener">GitHub</a>
+                <a href="http://penno365-my.sharepoint.com/:p:/g/personal/huze_upenn_edu/ESmESKMkHONGm-UMYz1X2A4BmjlT4Qmlv63QaJq8Z1ButQ?e=gvr5e1" target="_blank" rel="noopener">Slides</a>
+              </div>
+            </div>
+          </article>
+          <article class="publication">
+            <div class="pub-image">
+              <img src="NSF_SocialMemory/cvpr18-cover.png" alt="First person vision project preview">
+            </div>
+            <div class="pub-content">
+              <h3>Object Detection in Video with Spatiotemporal Sampling Networks</h3>
+              <p class="authors">Gedas Bertasius, Lorenzo Torresani, <strong>Jianbo Shi</strong></p>
+              <p class="venue">European Conference on Computer Vision, 2018</p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/1803.05549" target="_blank" rel="noopener">Paper</a>
+              </div>
+            </div>
+          </article>
+          <article class="publication">
+            <div class="pub-image">Normalized Cuts</div>
+            <div class="pub-content">
+              <h3>Normalized Cuts and Image Segmentation</h3>
+              <p class="authors"><strong>Jianbo Shi</strong>, Jitendra Malik</p>
+              <p class="venue">IEEE Transactions on Pattern Analysis and Machine Intelligence, 2000</p>
+              <p class="pub-description">A graph partitioning framework for image segmentation and perceptual grouping.</p>
+              <div class="pub-links">
+                <a href="https://people.eecs.berkeley.edu/~malik/papers/SM-ncut.pdf" target="_blank" rel="noopener">Paper</a>
+                <a href="http://www.cis.upenn.edu/~jshi/software/" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="research-papers" id="embodied-papers" role="region" aria-labelledby="embodied-button" hidden>
+          <article class="publication">
+            <div class="pub-image">
+              <img src="assets/img/ego_exo4d_newfig1.jpg" alt="Ego-Exo4D preview">
+            </div>
+            <div class="pub-content">
+              <h3>Ego-Exo4D: Understanding Skilled Human Activity from First- and Third-Person Perspectives</h3>
+              <p class="authors">Kristen Grauman, Andrew Westbury, Lorenzo Torresani, Kris Kitani, Jitendra Malik, ... , <strong>Jianbo Shi</strong>, et al.</p>
+              <p class="venue">CVPR 2024</p>
+              <p class="pub-description">A large-scale multimodal multiview video dataset and benchmark for skilled human activity from egocentric and exocentric perspectives.</p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2311.18259" target="_blank" rel="noopener">Paper</a>
+                <a href="http://ego-exo4d-data.org/" target="_blank" rel="noopener">Website</a>
+              </div>
+            </div>
+          </article>
+          <article class="publication">
+            <div class="pub-image">
+              <img src="NSF_SocialMemory/basketball-prediction-comparison.png" alt="Egocentric basketball prediction preview">
+            </div>
+            <div class="pub-content">
+              <h3>Egocentric Basketball Motion Planning from a Single Image</h3>
+              <p class="authors">Gedas Bertasius, Aaron Chan, <strong>Jianbo Shi</strong></p>
+              <p class="venue">Computer Vision and Pattern Recognition, 2018</p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/pdf/1803.01413.pdf" target="_blank" rel="noopener">Paper</a>
+              </div>
+            </div>
+          </article>
+          <article class="publication">
+            <div class="pub-image">
+              <img src="NSF_SocialMemory/firstPerson_Intention.png" alt="First person intention project preview">
+            </div>
+            <div class="pub-content">
+              <h3>Unsupervised Learning of Important Objects from First-Person Videos</h3>
               <p class="authors">Gedas Bertasius, Hyun Soo Park, Stella X. Yu, <strong>Jianbo Shi</strong></p>
-              <p class="venue">Robotics: Science and Systems, 2017</p>
+              <p class="venue">International Conference on Computer Vision, 2017</p>
               <div class="pub-links">
-                <a href="https://arxiv.org/abs/1603.04908" target="_blank" rel="noopener">Paper</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="publication">
-            <div class="pub-image">Random Walks</div>
-            <div class="pub-content">
-              <h3>Convolutional Random Walk Networks for Semantic Image Segmentation</h3>
-              <p class="authors">Gedas Bertasius, Lorenzo Torresani, Stella X. Yu, <strong>Jianbo Shi</strong></p>
-              <p class="venue">Computer Vision and Pattern Recognition, 2017</p>
-              <div class="pub-links">
-                <a href="https://arxiv.org/abs/1605.07681" target="_blank" rel="noopener">Paper</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="publication">
-            <div class="pub-image">Grouping</div>
-            <div class="pub-content">
-              <h3>Segmentation Given Partial Grouping Constraints</h3>
-              <p class="authors">Stella X. Yu, <strong>Jianbo Shi</strong></p>
-              <p class="venue">IEEE Transactions on Pattern Analysis and Machine Intelligence, 2004</p>
-              <div class="pub-links">
-                <a href="http://www.cis.upenn.edu/~jshi/papers/118730.pdf" target="_blank" rel="noopener">Paper</a>
+                <a href="https://arxiv.org/abs/1611.05335" target="_blank" rel="noopener">Paper</a>
               </div>
             </div>
           </article>
         </div>
+        <div class="research-papers" id="brain-papers" role="region" aria-labelledby="brain-button" hidden>
+          <article class="publication">
+            <div class="pub-image">
+              <img src="assets/img/artifacts.jpg" alt="Artifacts and attention sinks preview">
+            </div>
+            <div class="pub-content">
+              <h3>Artifacts and attention sinks: Structured approximations for efficient vision transformers</h3>
+              <p class="authors">Andrew Lu, Wentinn Liao, Liuhui Wang, Huzheng Yang, <strong>Jianbo Shi</strong></p>
+              <p class="venue">arXiv</p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2507.16018" target="_blank" rel="noopener">Paper</a>
+              </div>
+            </div>
+          </article>
+          <article class="publication">
+            <div class="pub-image">
+              <img src="assets/img/alignedcut.jpg" alt="AlignedCut preview">
+            </div>
+            <div class="pub-content">
+              <h3>AlignedCut: Visual Concepts Discovery on Brain-Guided Universal Feature Space</h3>
+              <p class="authors">Huzheng Yang, James Gee*, <strong>Jianbo Shi*</strong></p>
+              <p class="venue">arXiv</p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2406.18344" target="_blank" rel="noopener">Paper</a>
+                <a href="https://huzeyann.github.io/AlignedCut/" target="_blank" rel="noopener">Website</a>
+              </div>
+            </div>
+          </article>
+          <article class="publication">
+            <div class="pub-image">
+              <img src="assets/img/brain_background.gif" alt="Brain Decodes Deep Nets preview">
+            </div>
+            <div class="pub-content">
+              <h3>Brain Decodes Deep Nets</h3>
+              <p class="authors">Huzheng Yang, James Gee*, <strong>Jianbo Shi*</strong></p>
+              <p class="venue">CVPR 2024 <span class="highlight">Highlight, 2.8% acceptance rate</span></p>
+              <div class="pub-links">
+                <a href="http://cvpr.thecvf.com/virtual/2024/poster/29908" target="_blank" rel="noopener">Paper</a>
+                <a href="https://huzeyann.github.io/BrainDecodesDeepNets/" target="_blank" rel="noopener">Website</a>
+                <a href="https://github.com/huzeyann/BrainDecodesDeepNets" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202024/29908.png?t=1716212665.380445" target="_blank" rel="noopener">Poster</a>
+              </div>
+            </div>
+          </article>
+          <article class="publication">
+            <div class="pub-image">
+              <img src="assets/img/small_brain.gif" alt="Memory Encoding Model preview">
+            </div>
+            <div class="pub-content">
+              <h3>Memory Encoding Model</h3>
+              <p class="authors">Huzheng Yang, James Gee*, <strong>Jianbo Shi*</strong></p>
+              <p class="venue">arXiv <span class="highlight">Algonauts 2023, competition winner</span></p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2308.01175" target="_blank" rel="noopener">Paper</a>
+                <a href="https://huzeyann.github.io/mem.html" target="_blank" rel="noopener">Website</a>
+                <a href="https://github.com/huzeyann/MemoryEncodingModel" target="_blank" rel="noopener">GitHub</a>
+                <a href="http://algonautsproject.com/2023/challenge.html" target="_blank" rel="noopener">Leaderboard</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="research-papers" id="tacit-papers" role="region" aria-labelledby="tacit-button" hidden>
+          <article class="publication">
+            <div class="pub-image">
+              <img class="contain-thumb" src="assets/img/vibe_spaces_page4_thumb.jpg" alt="Vibe Spaces preview">
+            </div>
+            <div class="pub-content">
+              <h3>Vibe Spaces for Creatively Connecting and Expressing Visual Concepts</h3>
+              <p class="authors">Huzheng Yang, Katherine Xu, Andrew Lu, Michael D. Grossberg, Yutong Bai, <strong>Jianbo Shi</strong></p>
+              <p class="venue">CVPR 2026</p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/pdf/2512.14884" target="_blank" rel="noopener">Paper</a>
+                <a href="https://huzeyann.github.io/VibeSpace-webpage/" target="_blank" rel="noopener">Website</a>
+                <a href="https://github.com/huzeyann/VibeSpace" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://huggingface.co/spaces/huzey/VibeSpace" target="_blank" rel="noopener">Demo</a>
+              </div>
+            </div>
+          </article>
+          <article class="publication">
+            <div class="pub-image">
+              <img src="assets/img/secret_seeds.png" alt="Secret Seeds preview">
+            </div>
+            <div class="pub-content">
+              <h3>Good Seed Makes a Good Crop: Discovering Secret Seeds in Text-to-Image Diffusion Models</h3>
+              <p class="authors">Katherine Xu, Lingzhi Zhang, <strong>Jianbo Shi</strong></p>
+              <p class="venue">WACV 2025</p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/pdf/2405.14828" target="_blank" rel="noopener">Paper</a>
+                <a href="https://github.com/k8xu/SecretSeeds" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
+          <article class="publication">
+            <div class="pub-image">
+              <img src="assets/img/amodal.gif" alt="Amodal Completion preview">
+            </div>
+            <div class="pub-content">
+              <h3>Amodal Completion via Progressive Mixed Context Diffusion</h3>
+              <p class="authors">Katherine Xu, Lingzhi Zhang, <strong>Jianbo Shi</strong></p>
+              <p class="venue">CVPR 2024 <span class="highlight">Highlight Paper, 2.8% of submissions</span></p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/pdf/2312.15540.pdf" target="_blank" rel="noopener">Paper</a>
+                <a href="https://github.com/k8xu/amodal" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://k8xu.github.io/amodal" target="_blank" rel="noopener">Website</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2>Other Projects and Publications</h2>
+        </div>
+        <article class="publication">
+          <div class="pub-image">EgoNet</div>
+          <div class="pub-content">
+            <h3>First Person Action-Object Detection with EgoNet</h3>
+            <p class="authors">Gedas Bertasius, Hyun Soo Park, Stella X. Yu, <strong>Jianbo Shi</strong></p>
+            <p class="venue">Robotics: Science and Systems, 2017</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/1603.04908" target="_blank" rel="noopener">Paper</a>
+            </div>
+          </div>
+        </article>
+        <article class="publication">
+          <div class="pub-image">Random Walks</div>
+          <div class="pub-content">
+            <h3>Convolutional Random Walk Networks for Semantic Image Segmentation</h3>
+            <p class="authors">Gedas Bertasius, Lorenzo Torresani, Stella X. Yu, <strong>Jianbo Shi</strong></p>
+            <p class="venue">Computer Vision and Pattern Recognition, 2017</p>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/1605.07681" target="_blank" rel="noopener">Paper</a>
+            </div>
+          </div>
+        </article>
+        <article class="publication">
+          <div class="pub-image">Grouping</div>
+          <div class="pub-content">
+            <h3>Segmentation Given Partial Grouping Constraints</h3>
+            <p class="authors">Stella X. Yu, <strong>Jianbo Shi</strong></p>
+            <p class="venue">IEEE Transactions on Pattern Analysis and Machine Intelligence, 2004</p>
+            <div class="pub-links">
+              <a href="http://www.cis.upenn.edu/~jshi/papers/118730.pdf" target="_blank" rel="noopener">Paper</a>
+            </div>
+          </div>
+        </article>
       </section>
 
       <section>
@@ -957,21 +1016,31 @@
   </div>
 
   <script>
-    function togglePublications() {
-      const additionalPubs = document.getElementById('additional-publications');
-      const btn = document.getElementById('show-all-btn');
-      const title = document.getElementById('pubs-title');
+    const researchButtons = document.querySelectorAll('.info-card[aria-controls]');
 
-      if (additionalPubs.classList.contains('hidden')) {
-        additionalPubs.classList.remove('hidden');
-        btn.textContent = 'Show Selected';
-        title.textContent = 'All Projects and Publications';
-      } else {
-        additionalPubs.classList.add('hidden');
-        btn.textContent = 'Show All';
-        title.textContent = 'Selected Projects and Publications';
-      }
-    }
+    researchButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
+
+        researchButtons.forEach((otherButton) => {
+          const isOpen = otherButton === button && shouldOpen;
+          const panel = document.getElementById(otherButton.getAttribute('aria-controls'));
+          otherButton.setAttribute('aria-expanded', String(isOpen));
+          otherButton.querySelector('.info-card-toggle').textContent = isOpen ? 'Hide papers' : 'View papers';
+          panel.hidden = !isOpen;
+        });
+      });
+    });
+
+    document.querySelectorAll('.research-papers').forEach((panel) => {
+      panel.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          const button = document.getElementById(panel.getAttribute('aria-labelledby'));
+          button.click();
+          button.focus();
+        }
+      });
+    });
   </script>
 </body>
 </html>
